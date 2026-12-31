@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaringIman — Literasi Konten Agama & Pustaka Tabayyun Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --paper: #ffffff;
+      --surface: #eff2ee;
+      --primary: #1a5c45;
+      --primary-hover: #134634;
+      --primary-soft: #e6f0ec;
+      --accent: #b86b2b;
+      --accent-soft: #fbf3ea;
+      --text: #1c2420;
+      --text-muted: #55635c;
+      --border: #d9e0dc;
+      --low: #236c49;
+      --low-bg: #e7f4ed;
+      --mid: #9e6700;
+      --mid-bg: #fdf4e1;
+      --high: #a92828;
+      --high-bg: #fbeaea;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 40, 30, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #164f3b 0%, #1d6b50 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .badge-proto {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Checker UI */
+    textarea {
+      width: 100%;
+      min-height: 145px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: #fcfdfc;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .sample-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .sample-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button.btn-primary:hover { background: var(--primary-hover); }
+    button.btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.btn-secondary:hover { background: #e4eae6; }
+    .privacy-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Result UI */
+    .result-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .score-card {
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+    .score-card.low { background: var(--low-bg); color: var(--low); border-color: #b7e1c9; }
+    .score-card.mid { background: var(--mid-bg); color: var(--mid); border-color: #f3d9a4; }
+    .score-card.high { background: var(--high-bg); color: var(--high); border-color: #f0baba; }
+    .score-num {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 6px 0;
+    }
+    .score-status {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .score-desc {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      opacity: 0.92;
+    }
+    .finding-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #fcfdfc;
+    }
+    .finding-item.high { border-left-color: var(--high); }
+    .finding-item.mid { border-left-color: var(--accent); }
+    .finding-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .finding-weight {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .jump-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    /* Book Reader (Pustaka Tabayyun) */
+    .reader-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .toc-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 68px;
+    }
+    .toc-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .toc-search {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.35;
+      transition: all 0.15s;
+    }
+    .toc-btn:hover { background: var(--surface); }
+    .toc-btn.active {
+      background: var(--primary-soft);
+      border-color: #b7d3c7;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .toc-meta {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .toc-check {
+      font-size: 0.82rem;
+      color: var(--low);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .book-page {
+      background: #fffefb;
+      border: 1px solid #e0ddd3;
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: 0 4px 16px rgba(30, 35, 25, 0.06);
+      font-family: 'Source Serif 4', Georgia, serif;
+      color: #202421;
+    }
+    .book-header {
+      border-bottom: 1px solid #e3dfd4;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .book-kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .book-header h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: #163d2f;
+    }
+    .book-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .book-body {
+      font-size: 1.06rem;
+      line-height: 1.82;
+    }
+    .book-body h3 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.26rem;
+      color: #1a5c45;
+      margin: 28px 0 10px;
+    }
+    .book-body p {
+      margin: 0 0 16px;
+      text-align: left;
+    }
+    .book-body ul, .book-body ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+    .book-body li {
+      margin-bottom: 8px;
+    }
+    .dalil-box {
+      background: #f5f2e8;
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .dalil-box .source {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .dalil-box p {
+      margin: 0;
+      font-style: italic;
+    }
+    .callout-tip {
+      background: var(--primary-soft);
+      border: 1px solid #c2dcd1;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .callout-tip strong { color: var(--primary); }
+    .book-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+    }
+    .book-table th, .book-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .book-table th {
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .book-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid #e3dfd4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Inter', sans-serif;
+    }
+    .mark-done-btn {
+      background: var(--low-bg);
+      color: var(--low);
+      border: 1px solid #b7e1c9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mark-done-btn.done {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Quiz UI */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #fcfdfc;
+    }
+    .quiz-item h4 {
+      margin: 0 0 10px;
+      font-size: 0.98rem;
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .quiz-opt:hover { background: var(--surface); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .quiz-feedback.ok { background: var(--low-bg); color: var(--low); display: block; }
+    .quiz-feedback.no { background: var(--high-bg); color: var(--high); display: block; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 20px 16px 36px;
+      border-top: 1px solid var(--border);
+      background: var(--paper);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .result-grid, .reader-layout {
+        grid-template-columns: 1fr;
+      }
+      .toc-panel { position: static; }
+      .book-page { padding: 24px 20px; }
+      .book-header h2 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SaringIman</h1>
+        <p>Web Edukasi Literasi Konten Agama & Pustaka Tabayyun Digital</p>
+      
+  </header>
+
+  <nav class="nav-wrap" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="cek" onclick="showTab('cek')">1. Cek Konten</button>
+      <button class="tab-btn" data-tab="hasil" onclick="showTab('hasil')">2. Hasil Analisis</button>
+      <button class="tab-btn" data-tab="belajar" onclick="showTab('belajar')">3. Pustaka Tabayyun (Buku Mini)</button>
+      <button class="tab-btn" data-tab="kuis" onclick="showTab('kuis')">4. Kuis Pemahaman</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: CEK KONTEN -->
+    <section id="panel-cek" class="panel active">
+      <div class="card">
+        <h2>Periksa Teks atau Caption Konten</h2>
+        <p class="subtitle">
+          Tempelkan teks, <em>caption</em>, atau narasi konten keagamaan dari media sosial untuk melihat indikasi manipulasi interaksi, janji instan, atau klaim tanpa rujukan.
+        </p>
+
+        <textarea id="inputText" placeholder="Contoh: Ketik amin dan share, pasti kaya minggu ini. Jangan abaikan kalau tidak mau sial."></textarea>
+
+        <div class="sample-chips">
+          <span class="sample-label">Coba contoh:</span>
+          <button class="chip" type="button" onclick="setSample(0)">Risiko Tinggi (Umpan + Ancaman)</button>
+          <button class="chip" type="button" onclick="setSample(1)">Waspada (Dalil Tanpa Sumber)</button>
+          <button class="chip" type="button" onclick="setSample(2)">Aman (Edukasi Bersumber)</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" type="button" onclick="analisisTeks()">Periksa Sekarang</button>
+          <button class="btn-secondary" type="button" onclick="document.getElementById('inputText').value=''">Bersihkan</button>
+          <button class="btn-secondary" type="button" onclick="showTab('belajar')">Buka Pustaka Tabayyun</button>
+        </div>
+
+        <div class="privacy-note">
+          <strong>Catatan Privasi & Batasan:</strong> Seluruh teks diproses secara lokal di browser Anda (<em>client-side</em>) dan tidak dikirim maupun disimpan ke server mana pun. Nomor panjang atau nama akun otomatis disamarkan saat analisis. SaringIman adalah alat bantu literasi, bukan pemberi fatwa atau penentu sah/sesatnya ajaran.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HASIL ANALISIS -->
+    <section id="panel-hasil" class="panel">
+      <div class="card">
+        <h2>Hasil Pemeriksaan Indikator</h2>
+        <p class="subtitle">Analisis ini bersifat edukatif berbasis aturan kata kunci (<em>rule-based</em>) untuk membantu proses tabayyun sebelum mempercayai atau membagikan konten.</p>
+
+        <div class="result-grid">
+          <div id="scoreCard" class="score-card low">
+            <div class="score-status" id="scoreStatus">Siap Memeriksa</div>
+            <div class="score-num" id="scoreValue">0 / 100</div>
+            <p class="score-desc" id="scoreDesc">Masukkan teks di tab Cek Konten terlebih dahulu.</p>
+          </div>
+
+          <div id="findingsList">
+            <p style="color: var(--text-muted); margin-top: 0;">Belum ada hasil analisis. Silakan pilih contoh atau tempelkan teks pada tab <strong>1. Cek Konten</strong>.</p>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top: 22px;">
+          <button class="btn-secondary" type="button" onclick="showTab('cek')">Cek Teks Lain</button>
+          <button class="btn-primary" type="button" onclick="showTab('belajar')">Pelajari Mendalam di Pustaka Tabayyun</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PUSTAKA TABAYYUN (BUKU MINI) -->
+    <section id="panel-belajar" class="panel">
+      <div class="reader-layout">
+        <aside class="toc-panel" aria-label="Daftar Bab Pustaka Tabayyun">
+          <h3 class="toc-title">Daftar Bab</h3>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progres Bacaan</span>
+              <span id="progressText">0 / 6 Bab</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <input type="text" id="tocSearch" class="toc-search" placeholder="Cari topik bab..." oninput="renderTOC()" />
+          <ul class="toc-list" id="tocList"></ul>
+        </aside>
+
+        <article class="book-page" id="bookPage">
+          <div class="book-header">
+            <div class="book-kicker" id="bookKicker">Bab 1</div>
+            <h2 id="bookTitle">Judul Bab</h2>
+            <div class="book-meta">
+              <span id="bookReadTime">Estimasi baca: 4 menit</span>
+              <span id="bookTag">Topik: Literasi Digital</span>
+            </div>
+          </div>
+          <div class="book-body" id="bookBody"></div>
+          <div class="book-footer">
+            <button class="btn-secondary" type="button" id="prevChapterBtn" onclick="navigateChapter(-1)">&larr; Bab Sebelumnya</button>
+            <button class="mark-done-btn" type="button" id="markDoneBtn" onclick="toggleDoneChapter()">Tandai Selesai Dibaca</button>
+            <button class="btn-primary" type="button" id="nextChapterBtn" onclick="navigateChapter(1)">Bab Selanjutnya &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: KUIS -->
+    <section id="panel-kuis" class="panel">
+      <div class="card">
+        <h2>Kuis Pemahaman Tabayyun Digital</h2>
+        <p class="subtitle">Uji pemahaman Anda setelah membaca Pustaka Tabayyun. Tidak ada skor yang dikirim ke server; seluruh penilaian berjalan langsung di halaman ini.</p>
+
+        <div id="quizContainer"></div>
+
+        <div class="actions">
+          <button class="btn-primary" type="button" onclick="nilaiKuis()">Lihat Skor & Pembahasan</button>
+          <button class="btn-secondary" type="button" onclick="resetKuis()">Ulangi Kuis</button>
+        </div>
+        <div id="quizResult" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SaringIman</strong> &mdash; Prototipe Proyek Mini (PjBL) Mata Kuliah Kemanusiaan dan Keimanan (INF23101), Program Studi S1 Informatika, Universitas Muhammadiyah Sidoarjo.<br />
+    Dibuat untuk tujuan edukasi dan literasi digital; tidak menggantikan rujukan ulama atau lembaga fatwa resmi.
+  </footer>
+
+  <script>
+    /* ============================
+       DATA PUSTAKA TABAYYUN (BUKU MINI)
+       ============================ */
+    const chapters = [
+      {
+        id: "bab1",
+        kicker: "Bab 1 dari 6",
+        title: "Hakikat Tabayyun di Era Algoritma & AI",
+        readTime: "4 menit baca",
+        tag: "Dasar Literasi",
+        body: `
+          <p>Dalam tradisi Islam, <em>tabayyun</em> berarti mencari kejelasan, memeriksa kebenaran suatu kabar, dan tidak tergesa-gesa menyebarkan informasi sebelum diketahui duduk perkaranya. Di masa lalu, kabar beredar dari mulut ke mulut dalam lingkup terbatas. Kini, satu potongan video berdurasi tiga puluh detik dapat melintasi jutaan layar dalam hitungan jam.</p>
+
+          <div class="dalil-box">
+            <span class="source">QS. Al-Hujurat [49]: 6</span>
+            <p>“Wahai orang-orang yang beriman, jika seseorang yang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya agar kamu tidak mencelakakan suatu kaum karena kebodohan (kecerobohan), yang akhirnya kamu menyesali perbuatanmu itu.”</p>
+          </div>
+
+          <h3>Mengapa Tabayyun Lebih Berat di Era Digital?</h3>
+          <p>Platform media sosial tidak bekerja seperti perpustakaan netral. Algoritma rekomendasi dirancang untuk mempertahankan perhatian pengguna selama mungkin. Konten yang tenang dan penuh pertimbangan ilmiah sering kalah cepat dibanding konten yang memicu emosi kuat seperti takut, kagum berlebihan, marah, atau berharap jalan pintas.</p>
+          <p>Kehadiran kecerdasan buatan (AI) generatif juga menurunkan biaya produksi konten secara drastis. Video dengan suara sintetis, ilustrasi dramatis, dan narasi keagamaan dapat diproduksi massal tanpa proses penyuntingan atau verifikasi sumber yang memadai.</p>
+
+          <h3>Empat Prinsip Dasar Sebelum Percaya</h3>
+          <ol>
+            <li><strong>Berhenti sejenak (<em>pause</em>):</strong> Jangan langsung berkomentar, mengetik “amin”, atau meneruskan pesan saat emosi sedang terpacu.</li>
+            <li><strong>Periksa sumber:</strong> Siapa yang menyampaikan? Apakah rujukan ayat, hadis, atau kisah disebutkan secara jelas?</li>
+            <li><strong>Bedakan fakta, opini, dan ajakan komersial:</strong> Apakah konten murni memberi ilmu, atau mengarahkan ke interaksi/pembelian tertentu?</li>
+            <li><strong>Konfirmasi silang:</strong> Bandingkan informasi tersebut dengan kitab rujukan resmi atau lembaga keagamaan yang kredibel.</li>
+          </ol>
+
+          <div class="callout-tip">
+            <strong>Kaidah Penting:</strong> Dalam riwayat Mukadimah <em>Shahih Muslim</em>, Nabi mengingatkan bahwa seseorang cukup disebut berdusta apabila ia menceritakan semua yang didengarnya tanpa menyaring. Menahan diri untuk tidak membagikan informasi yang belum jelas justru termasuk menjaga agama.
+          </div>
+        `
+      },
+      {
+        id: "bab2",
+        kicker: "Bab 2 dari 6",
+        title: "Tauhid Murni: Rezeki, Ikhtiar, dan Jebakan Khurafat Digital",
+        readTime: "5 menit baca",
+        tag: "Akidah & Tauhid",
+        body: `
+          <p>Salah satu dampak paling halus dari konten agama manipulatif adalah pergeseran keyakinan tentang sebab dan akibat. Ketika seorang penonton terus-menerus melihat kalimat seperti <em>“ketik amin agar rezekimu terbuka besok pagi”</em> atau <em>“jangan abaikan kalau tidak mau sial”</em>, tanpa sadar muncul anggapan bahwa keselamatan dan rezeki bergantung pada tombol di layar ponsel.</p>
+
+          <div class="dalil-box">
+            <span class="source">QS. Al-Ikhlas [112]: 1–2</span>
+            <p>“Katakanlah: Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu (Ash-Shamad).”</p>
+          </div>
+
+          <h3>Memahami Perbedaan Doa yang Tulus dan Umpan Interaksi</h3>
+          <p>Berdoa dan mengaminkan doa yang baik tentu perbuatan mulia. Yang keliru adalah ketika doa dikondisikan dengan rumus algoritmik atau ancaman batin yang tidak pernah diajarkan dalam agama. Dalam Islam, hubungan sebab-akibat spiritual berdiri di atas keikhlasan, ikhtiar nyata, dan tawakal kepada Allah—bukan jumlah komentar atau <em>share</em>.</p>
+
+          <table class="book-table">
+            <thead>
+              <tr>
+                <th>Aspek</th>
+                <th>Pemahaman Tauhid yang Sehat</th>
+                <th>Jebakan Khurafat Digital</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sumber rezeki</td>
+                <td>Dari Allah melalui ikhtiar, doa, dan kejujuran.</td>
+                <td>Dianggap otomatis turun karena ketik “amin” atau bagikan video.</td>
+              </tr>
+              <tr>
+                <td>Ketakutan & bala</td>
+                <td>Takdir dalam kuasa Allah; berlindung lewat doa yang sahih.</td>
+                <td>Merasa akan sial atau tertimpa azab hanya karena melewati video.</td>
+              </tr>
+              <tr>
+                <td>Ukuran kebaikan</td>
+                <td>Ikhlas, sesuai tuntunan, dan memberi manfaat nyata.</td>
+                <td>Diukur dari viralitas, jumlah <em>like</em>, dan janji instan.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Dampak Psikologis dari Janji Instan</h3>
+          <p>Konten yang menjanjikan utang langsung lunas atau masalah selesai seketika memang terasa menenangkan sesaat bagi orang yang sedang tertekan. Namun ketika kenyataan tidak berubah, penonton rentan kecewa, menyalahkan diri sendiri, bahkan meragukan kekuatan doa. Tauhid yang matang justru melatih ketenangan hati sekaligus mendorong langkah ikhtiar yang realistis.</p>
+        `
+      },
+      {
+        id: "bab3",
+        kicker: "Bab 3 dari 6",
+        title: "Kapitalisme Religius & Etika Monetisasi Dakwah",
+        readTime: "5 menit baca",
+        tag: "Ekonomi & Etika",
+        body: `
+          <p>Apakah menghasilkan uang dari konten dakwah di internet otomatis terlarang? Tidak. Dalam Islam Berkemajuan, kita perlu melihat persoalan ini secara adil dan proporsional (<em>wasathiyah</em>). Produksi video, riset materi, penyuntingan, serta pengelolaan kanal membutuhkan waktu dan biaya nyata.</p>
+
+          <div class="dalil-box">
+            <span class="source">QS. Al-Baqarah [2]: 41</span>
+            <p>“...dan janganlah kamu menukarkan ayat-ayat-Ku dengan harga yang murah, dan bertakwalah hanya kepada-Ku.”</p>
+          </div>
+
+          <h3>Batas antara Upah Dakwah dan Komodifikasi Agama</h3>
+          <p>Dalam sebuah riwayat <em>Shahih al-Bukhari</em> (konteks ruqyah), Nabi menyebutkan bahwa Kitabullah termasuk hal yang paling berhak diambil upahnya. Ini menjadi penyeimbang agar kita tidak mengharamkan seluruh bentuk pendapatan dari aktivitas edukasi keagamaan.</p>
+          <p>Persoalan berubah menjadi <strong>kapitalisme religius</strong> ketika simbol, doa, dan emosi keagamaan diperlakukan semata-mata sebagai komoditas untuk memeras klik, iklan, atau donasi. Cirinya tampak dari judul yang menakut-nakuti tanpa dasar, pemaksaan interaksi, hingga ajakan transfer ke rekening pribadi tanpa laporan pertanggungjawaban.</p>
+
+          <h3>Empat Tolok Ukur Konten Dakwah yang Sehat</h3>
+          <ul>
+            <li><strong>Isinya benar:</strong> Merujuk pada sumber yang dapat diverifikasi dan tidak memotong konteks ayat atau hadis.</li>
+            <li><strong>Caranya jujur:</strong> Tidak memakai ancaman palsu, manipulasi rasa bersalah, atau judul sensasional yang menipu.</li>
+            <li><strong>Tidak memaksa:</strong> Penonton bebas memilih tanpa merasa berdosa bila tidak berkomentar atau tidak menyumbang.</li>
+            <li><strong>Transparan:</strong> Jika ada unsur iklan, sponsor, atau penggalangan dana, tujuannya disampaikan dengan terang dan akuntabel.</li>
+          </ul>
+        `
+      },
+      {
+        id: "bab4",
+        kicker: "Bab 4 dari 6",
+        title: "Cara Praktis Memeriksa Dalil, Ayat, dan Hadis",
+        readTime: "6 menit baca",
+        tag: "Panduan Praktis",
+        body: `
+          <p>Banyak konten viral mengutip kalimat bijak lalu menempelkan label “Nabi bersabda” atau “dalam Al-Qur’an disebutkan” tanpa mencantumkan nomor surat, ayat, ataupun nama perawi. Padahal dalam tradisi keilmuan Islam, kejelasan sumber (<em>isnad</em>) adalah pondasi utama agar ajaran agama tetap terjaga kemurniannya.</p>
+
+          <h3>Langkah Cek Cepat (Metode 3 Menit)</h3>
+          <ol>
+            <li><strong>Salin potongan kalimat inti:</strong> Ambil satu frasa unik dari kutipan yang muncul di video atau poster.</li>
+            <li><strong>Cari padanan di sumber primer:</strong> Gunakan aplikasi Al-Qur’an resmi (seperti Qur’an Kemenag) atau situs penelusuran hadis terverifikasi. Pastikan teks Arab dan terjemahannya utuh, bukan dipotong di tengah kalimat.</li>
+            <li><strong>Periksa nama perawi dan derajat hadis:</strong> Bila tertulis <em>HR. al-Bukhari</em> atau <em>HR. Muslim</em>, umumnya sahih, namun tetap cek apakah benar bunyi hadisnya demikian. Jika hanya tertulis “hadis mengatakan” tanpa perawi, perlakukan sebagai belum terverifikasi.</li>
+            <li><strong>Cermati konteks sejarah dan penjelasan ulama:</strong> Ayat atau hadis tertentu memiliki konteks turunnya (<em>asbabun nuzul</em> / <em>asbabul wurud</em>) sehingga tidak boleh ditafsirkan secara serampangan.</li>
+          </ol>
+
+          <div class="callout-tip">
+            <strong>Tanda Peringatan Umum pada Kutipan Palsu:</strong><br />
+            1) Menjanjikan pahala atau hukuman yang sangat tidak masuk akal untuk amal sepele.<br />
+            2) Menggunakan gaya bahasa modern yang terlalu mirip kutipan motivasi media sosial.<br />
+            3) Memaksa pembaca menyebarkan pesan kepada sekian orang agar mendapat keberuntungan.
+          </div>
+
+          <h3>Rujukan yang Dapat Anda Andalkan</h3>
+          <p>Ketika menemukan konten yang meragukan, biasakan merujuk pada lembaga yang memiliki metodologi keilmuan jelas, seperti <strong>Majelis Tarjih dan Tajdid PP Muhammadiyah</strong>, portal <strong>Qur’an Kementerian Agama RI</strong>, kitab induk hadis (<em>Kutubus Sittah</em>), atau ustaz yang jelas rekam jejak pendidikannya.</p>
+        `
+      },
+      {
+        id: "bab5",
+        kicker: "Bab 5 dari 6",
+        title: "Mengenali Teknik Manipulasi Emosi & Bahasa Sensasional",
+        readTime: "4 menit baca",
+        tag: "Analisis Konten",
+        body: `
+          <p>Mengapa orang cerdas pun terkadang ikut percaya pada konten keagamaan yang kurang berdasar? Jawabannya sering kali bukan karena kurangnya pengetahuan, melainkan karena cara penyajian konten tersebut sengaja memanfaatkan celah psikologis manusia.</p>
+
+          <h3>Lima Pola Retorika yang Sering Muncul</h3>
+          <table class="book-table">
+            <thead>
+              <tr>
+                <th>Teknik</th>
+                <th>Contoh Pola Kalimat</th>
+                <th>Mengapa Memancing Reaksi?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rasa bersalah (<em>guilt tripping</em>)</strong></td>
+                <td>“Kalau masih sayang orang tua, jangan lewatkan video ini.”</td>
+                <td>Membuat penonton merasa jahat atau berdosa jika mengabaikan konten.</td>
+              </tr>
+              <tr>
+                <td><strong>Urgensi palsu</strong></td>
+                <td>“Lakukan malam ini juga sebelum terlambat!”</td>
+                <td>Mematikan waktu berpikir kritis agar penonton segera bertindak.</td>
+              </tr>
+              <tr>
+                <td><strong>Rasa takut berlebihan</strong></td>
+                <td>“Awas azab mengerikan bagi yang enggan membagikan.”</td>
+                <td>Memicu kecemasan yang ingin segera diredakan lewat klik <em>share</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Janji kepastian semu</strong></td>
+                <td>“Pasti kaya dan bebas utang dalam 3 hari.”</td>
+                <td>Menawarkan jalan pintas di tengah tekanan hidup penonton.</td>
+              </tr>
+              <tr>
+                <td><strong>Otoritas kabur</strong></td>
+                <td>“Kata ulama besar, ini rahasia yang disembunyikan.”</td>
+                <td>Meminjam wibawa tanpa menyebut nama atau sumber yang bisa dicek.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>Dengan mengenali pola bahasa ini, Anda akan memiliki “alarm mental” setiap kali berselancar di media sosial. Semakin keras sebuah konten memaksa Anda bertindak cepat tanpa bukti, semakin besar alasan Anda untuk memperlambat langkah dan melakukan tabayyun.</p>
+        `
+      },
+      {
+        id: "bab6",
+        kicker: "Bab 6 dari 6",
+        title: "Adab Mengkritik, Moderasi Beragama & Fikih Informasi",
+        readTime: "5 menit baca",
+        tag: "Akhlak Digital",
+        body: `
+          <p>Setelah mampu mengenali konten yang bermasalah, langkah berikutnya tidak kalah penting: bagaimana cara meresponsnya dengan benar? Kritik yang disampaikan dengan amarah, caci maki, atau vonis keras justru bertentangan dengan akhlak dakwah dan tidak menyelesaikan akar masalah.</p>
+
+          <div class="dalil-box">
+            <span class="source">QS. An-Nahl [16]: 125</span>
+            <p>“Serulah (manusia) kepada jalan Tuhanmu dengan hikmah dan pengajaran yang baik, dan berdebatlah dengan mereka dengan cara yang baik.”</p>
+          </div>
+
+          <h3>Etika Bermedia Digital Muhammadiyah</h3>
+          <p>Merujuk pada semangat <em>Risalah Islam Berkemajuan</em> (Muktamar ke-48, 2022), <em>Fikih Informasi</em> Majelis Tarjih, dan <em>Kode Etik NetizMu</em>, warga digital diajak memegang prinsip-prinsip berikut saat merespons konten keagamaan:</p>
+          <ul>
+            <li><strong>Kritik gagasan, bukan pribadi (hindari <em>ad hominem</em>):</strong> Fokus pada kekeliruan isi atau pola klaimnya, bukan menyerang fisik, keluarga, atau latar belakang pembuat konten.</li>
+            <li><strong>Tidak memvonis niat:</strong> Urusan niat berada di wilayah Allah. Kita tidak berhak melabeli seseorang munafik, syirik, atau kafir hanya dari sepotong video.</li>
+            <li><strong>Beri alternatif dan ruang klarifikasi:</strong> Jika mengoreksi di kolom komentar, sampaikan dengan bahasa santun beserta rujukan yang benar agar penonton lain ikut teredukasi.</li>
+            <li><strong>Patuhi hukum yang berlaku:</strong> Hindari menyebarkan tangkapan layar yang mencemarkan nama baik atau membuka data pribadi (<em>doxing</em>), sesuai semangat UU ITE dan UU Pelindungan Data Pribadi.</li>
+          </ul>
+
+          <div class="callout-tip">
+            <strong>Penutup Buku Mini:</strong> Tujuan akhir dari tabayyun bukan untuk mencari-cari kesalahan orang lain atau merasa paling benar di kolom komentar. Tujuan utamanya adalah menjaga kejernihan akidah diri sendiri, melindungi orang di sekitar kita dari informasi keliru, dan menjaga ruang digital tetap membawa ketenangan serta rahmat.
+          </div>
+        `
+      }
+    ];
+
+    /* ============================
+       ATURAN DETEKSI CEK KONTEN
+       ============================ */
+    const aturan = [
+      {
+        nama: "Janji hasil instan",
+        bobot: 25,
+        level: "high",
+        kataKunci: ["pasti kaya", "langsung lunas", "besok lunas", "auto kaya", "langsung kaya", "pasti sembuh", "utang lunas besok"],
+        alasan: "Menyederhanakan ikhtiar dan takdir menjadi janji hasil pasti dalam waktu singkat.",
+        babRef: "bab2"
+      },
+      {
+        nama: "Ancaman atau rasa bersalah",
+        bobot: 25,
+        level: "high",
+        kataKunci: ["jangan abaikan", "jangan di-skip", "jangan diskip", "awas azab", "tidak mau sial", "kalau sayang ibu", "jika tidak share", "kalau masih sayang"],
+        alasan: "Menggunakan rasa takut atau rasa bersalah untuk memaksa penonton berinteraksi.",
+        babRef: "bab5"
+      },
+      {
+        nama: "Umpan interaksi (engagement bait)",
+        bobot: 20,
+        level: "mid",
+        kataKunci: ["ketik amin", "ketik aamiin", "like dan share", "komentar amin", "bagikan agar", "share agar"],
+        alasan: "Menjadikan doa atau simbol agama sebagai pemicu komentar, like, atau share.",
+        babRef: "bab2"
+      },
+      {
+        nama: "Permintaan uang tidak transparan",
+        bobot: 15,
+        level: "mid",
+        kataKunci: ["transfer", "rekening pribadi", "sedekah ke no", "kirim dana"],
+        alasan: "Ajakan finansial tanpa kejelasan lembaga, laporan, atau pertanggungjawaban.",
+        babRef: "bab3"
+      },
+      {
+        nama: "Klaim dalil tanpa sumber",
+        bobot: 10,
+        level: "mid",
+        kataKunci: ["nabi bersabda", "rasulullah bersabda", "hadis menyebutkan", "hadis mengatakan"],
+        alasan: "Menyebut dalil tanpa menyertakan perawi atau rujukan kitab yang jelas (perlu dicek manual).",
+        cekSumber: true,
+        babRef: "bab4"
+      },
+      {
+        nama: "Judul sensasional",
+        bobot: 5,
+        level: "low",
+        kataKunci: ["viral", "merinding", "mengerikan", "bikin kaget", "nomor 3"],
+        alasan: "Gaya bahasa hiperbolis yang umum dipakai untuk memancing klik.",
+        babRef: "bab5"
+      }
+    ];
+
+    const samples = [
+      "Ketik amin dan share, pasti kaya minggu ini. Jangan abaikan kalau tidak mau sial.",
+      "Nabi bersabda siapa yang membaca kalimat ini sekali maka seluruh kesulitannya hilang. Viral dan bikin merinding!",
+      "Berdasarkan QS. Al-Hujurat: 6, umat Islam dianjurkan melakukan tabayyun sebelum menyebarkan berita agar tidak merugikan orang lain."
+    ];
+
+    /* ============================
+       DATA KUIS
+       ============================ */
+    const quizData = [
+      {
+        q: "1. Apa sikap paling tepat menurut prinsip Islam Berkemajuan terkait monetisasi konten dakwah?",
+        opts: [
+          "Mengharamkan semua pendapatan iklan dari konten agama.",
+          "Membiarkan semua cara promosi asalkan kontennya viral.",
+          "Membolehkan penghasilan yang jujur dan transparan, sambil menolak manipulasi dan janji palsu."
+        ],
+        ans: 2,
+        exp: "Pendekatan wasathiyah melihat biaya produksi secara adil, namun tegas menolak komodifikasi dan manipulasi emosi penonton."
+      },
+      {
+        q: "2. Mengapa kalimat 'Jangan di-skip kalau kamu tidak mau sial' berisiko mengganggu akidah dan mental?",
+        opts: [
+          "Karena menautkan keselamatan pada interaksi layar ponsel dan memicu rasa takut tanpa dasar.",
+          "Karena durasi videonya terlalu pendek untuk ditonton.",
+          "Karena algoritma melarang kalimat berbahasa Indonesia."
+        ],
+        ans: 0,
+        exp: "Keyakinan bahwa keselamatan bergantung pada tombol layar mengarah pada khurafat sekaligus menimbulkan kecemasan."
+      },
+      {
+        q: "3. Bagaimana langkah tabayyun yang benar ketika menemukan kutipan 'Nabi bersabda...' tanpa nama perawi?",
+        opts: [
+          "Langsung membagikannya agar mendapat pahala lebih cepat.",
+          "Memeriksa potongan kalimatnya ke kitab/sumber hadis resmi sebelum mempercayai atau menyebarkannya.",
+          "Mencaci maki pembuat kontennya di kolom komentar."
+        ],
+        ans: 1,
+        exp: "Tabayyun menuntut verifikasi ke sumber yang sahih serta menjaga adab tanpa menyerang pribadi (ad hominem)."
+      }
+    ];
+
+    /* ============================
+       STATE & NAVIGASI
+       ============================ */
+    let activeChapterIdx = 0;
+    const STORAGE_KEY = "saringiman_read_chapters_v1";
+    let readChapters = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function showTab(tabName) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("panel-" + tabName).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setSample(idx) {
+      document.getElementById("inputText").value = samples[idx];
+    }
+
+    function samarkanDataPribadi(teks) {
+      return teks
+        .replace(/@\w+/g, "[akun]")
+        .replace(/\d{8,}/g, "[nomor]");
+    }
+
+    function openChapterById(id) {
+      const idx = chapters.findIndex(c => c.id === id);
+      if (idx !== -1) {
+        activeChapterIdx = idx;
+        renderChapter();
+        renderTOC();
+        showTab("belajar");
+      }
+    }
+
+    function analisisTeks() {
+      const mentah = document.getElementById("inputText").value.trim();
+      if (!mentah) {
+        document.getElementById("inputText").focus();
+        return;
+      }
+
+      const bersih = samarkanDataPribadi(mentah).toLowerCase();
+      let skor = 0;
+      const temuan = [];
+
+      aturan.forEach(item => {
+        let cocok = item.kataKunci.some(k => bersih.includes(k));
+        if (item.cekSumber && cocok) {
+          const adaPerawi = /(bukhari|muslim|abu dawud|tirmidzi|nasai|ibnu majah|ahmad|qs\.|al-)/.test(bersih);
+          if (adaPerawi) cocok = false;
+        }
+        if (cocok) {
+          skor += item.bobot;
+          temuan.push(item);
+        }
+      });
+
+      if (skor > 100) skor = 100;
+
+      const scoreCard = document.getElementById("scoreCard");
+      const scoreValue = document.getElementById("scoreValue");
+      const scoreStatus = document.getElementById("scoreStatus");
+      const scoreDesc = document.getElementById("scoreDesc");
+      const findingsList = document.getElementById("findingsList");
+
+      scoreValue.textContent = skor + " / 100";
+      scoreCard.className = "score-card";
+
+      if (skor >= 60) {
+        scoreCard.classList.add("high");
+        scoreStatus.textContent = "Risiko Tinggi";
+        scoreDesc.textContent = "Terdapat beberapa pola manipulasi kuat. Tunda membagikan dan lakukan tabayyun.";
+      } else if (skor >= 30) {
+        scoreCard.classList.add("mid");
+        scoreStatus.textContent = "Waspada";
+        scoreDesc.textContent = "Ada indikasi yang perlu diperiksa ulang sumber dan konteksnya.";
+      } else {
+        scoreCard.classList.add("low");
+        scoreStatus.textContent = "Risiko Rendah";
+        scoreDesc.textContent = "Indikator kata kunci minimal, namun tetap biasakan memeriksa konteks secara manual.";
+      }
+
+      if (temuan.length === 0) {
+        findingsList.innerHTML = `
+          <div class="finding-item">
+            <div class="finding-head"><strong>Tidak ditemukan indikator utama</strong></div>
+            <p style="margin: 4px 0 0; font-size: 0.9rem;">Sistem berbasis kata kunci tidak mendeteksi pola berisiko pada teks ini. Anda tetap dapat membaca panduan cek dalil di Pustaka Tabayyun.</p>
+            <button class="jump-link" type="button" onclick="openChapterById('bab4')">Buka Bab 4: Cara Memeriksa Dalil &rarr;</button>
+          </div>`;
+      } else {
+        findingsList.innerHTML = temuan.map(t => `
+          <div class="finding-item ${t.level}">
+            <div class="finding-head">
+              <strong>${t.nama}</strong>
+              <span class="finding-weight">+${t.bobot} poin</span>
+            </div>
+            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--text-muted);">${t.alasan}</p>
+            <button class="jump-link" type="button" onclick="openChapterById('${t.babRef}')">Pelajari topik ini di Pustaka Tabayyun &rarr;</button>
+          </div>
+        `).join("");
+      }
+
+      showTab("hasil");
+    }
+
+    /* ============================
+       LOGIKA PUSTAKA TABAYYUN
+       ============================ */
+    function renderTOC() {
+      const q = (document.getElementById("tocSearch").value || "").trim().toLowerCase();
+      const tocList = document.getElementById("tocList");
+
+      tocList.innerHTML = chapters.map((ch, idx) => {
+        if (q && !ch.title.toLowerCase().includes(q) && !ch.tag.toLowerCase().includes(q)) {
+          return "";
+        }
+        const isDone = readChapters.includes(ch.id);
+        return `
+          <li>
+            <button class="toc-btn ${idx === activeChapterIdx ? 'active' : ''}" type="button" onclick="selectChapter(${idx})">
+              <span>
+                <strong>${idx + 1}. ${ch.title}</strong>
+                <span class="toc-meta">${ch.tag} &bull; ${ch.readTime}</span>
+              </span>
+              <span class="toc-check" aria-label="${isDone ? 'Selesai dibaca' : ''}">${isDone ? '✓' : ''}</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      const doneCount = readChapters.length;
+      document.getElementById("progressText").textContent = `${doneCount} / ${chapters.length} Bab`;
+      document.getElementById("progressFill").style.width = `${Math.round((doneCount / chapters.length) * 100)}%`;
+    }
+
+    function renderChapter() {
+      const ch = chapters[activeChapterIdx];
+      document.getElementById("bookKicker").textContent = ch.kicker;
+      document.getElementById("bookTitle").textContent = ch.title;
+      document.getElementById("bookReadTime").textContent = "Estimasi baca: " + ch.readTime;
+      document.getElementById("bookTag").textContent = "Topik: " + ch.tag;
+      document.getElementById("bookBody").innerHTML = ch.body;
+
+      document.getElementById("prevChapterBtn").disabled = activeChapterIdx === 0;
+      document.getElementById("nextChapterBtn").disabled = activeChapterIdx === chapters.length - 1;
+
+      const isDone = readChapters.includes(ch.id);
+      const markBtn = document.getElementById("markDoneBtn");
+      markBtn.textContent = isDone ? "✓ Sudah Dibaca" : "Tandai Selesai Dibaca";
+      markBtn.classList.toggle("done", isDone);
+    }
+
+    function selectChapter(idx) {
+      activeChapterIdx = idx;
+      renderChapter();
+      renderTOC();
+      document.getElementById("bookPage").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function navigateChapter(step) {
+      const next = activeChapterIdx + step;
+      if (next >= 0 && next < chapters.length) {
+        selectChapter(next);
+      }
+    }
+
+    function toggleDoneChapter() {
+      const chId = chapters[activeChapterIdx].id;
+      if (readChapters.includes(chId)) {
+        readChapters = readChapters.filter(id => id !== chId);
+      } else {
+        readChapters.push(chId);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(readChapters));
+      renderChapter();
+      renderTOC();
+    }
+
+    /* ============================
+       LOGIKA KUIS
+       ============================ */
+    function renderQuiz() {
+      const wrap = document.getElementById("quizContainer");
+      wrap.innerHTML = quizData.map((item, i) => `
+        <div class="quiz-item">
+          <h4>${item.q}</h4>
+          ${item.opts.map((opt, j) => `
+            <label class="quiz-opt">
+              <input type="radio" name="q${i}" value="${j}" />
+              <span>${opt}</span>
+            </label>
+          `).join("")}
+          <div class="quiz-feedback" id="qf-${i}"></div>
+        </div>
+      `).join("");
+    }
+
+    function nilaiKuis() {
+      let benar = 0;
+      quizData.forEach((item, i) => {
+        const picked = document.querySelector(`input[name="q${i}"]:checked`);
+        const fb = document.getElementById(`qf-${i}`);
+        if (!picked) {
+          fb.className = "quiz-feedback no";
+          fb.textContent = "Pilih salah satu jawaban terlebih dahulu.";
+        } else if (parseInt(picked.value, 10) === item.ans) {
+          benar++;
+          fb.className = "quiz-feedback ok";
+          fb.textContent = "Tepat! " + item.exp;
+        } else {
+          fb.className = "quiz-feedback no";
+          fb.textContent = "Kurang tepat. " + item.exp;
+        }
+      });
+
+      const score = Math.round((benar / quizData.length) * 100);
+      document.getElementById("quizResult").innerHTML = `
+        <div class="privacy-note" style="border-left-color: ${score >= 67 ? 'var(--low)' : 'var(--accent)'};">
+          <strong>Skor Anda: ${score} / 100</strong> (${benar} dari ${quizData.length} soal benar).
+        </div>
+      `;
+    }
+
+    function resetKuis() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll(".quiz-feedback").forEach(fb => {
+        fb.className = "quiz-feedback";
+        fb.textContent = "";
+      });
+      document.getElementById("quizResult").innerHTML = "";
+    }
+
+    // Inisialisasi awal
+    renderTOC();
+    renderChapter();
+    renderQuiz();
+  </script>
+</body>
+</html>
